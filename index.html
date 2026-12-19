@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#11181e"><title>MindCrime — дело № 017</title><link rel="stylesheet" href="style.css"></head>
+<body><a class="skip" href="#main">К содержанию</a><div class="shell">
+<aside class="sidebar"><a class="brand" href="#overview" aria-label="MindCrime, обзор"><span class="logo">✳</span><span>MIND<span class="gold">CRIME</span><small>Детективное бюро</small></span></a>
+<div class="case-label"><span class="dot"></span> ДЕЛО № 017 <span class="pill">Открыто</span></div>
+<nav aria-label="Разделы расследования">
+<button data-page="overview"><span>◈</span> Обзор дела</button>
+<button data-page="evidence"><span>▣</span> Улики <em id="evidence-count">0/8</em></button>
+<button data-page="suspects"><span>◎</span> Подозреваемые</button>
+<button data-page="timeline"><span>◷</span> Хронология</button>
+<button data-page="notes"><span>✎</span> Блокнот</button>
+<button data-page="verdict"><span>⚖</span> Обвинение</button>
+</nav>
+<div class="sidebar-bottom"><div class="progress-label">Расследование <b id="progress-value">0%</b></div><div class="track"><div id="progress-bar"></div></div><p id="sidebar-status">Изучите материалы дела</p><button class="reset" id="reset">↺ Начать заново</button><small class="version">MINDCRIME / 1.0</small></div></aside>
+<div class="workspace"><header class="topbar"><div><span class="mobile-brand">MINDCRIME · </span><span id="breadcrumb">Обзор дела</span></div><span class="save-state"><i></i> Прогресс сохраняется</span></header>
+<main id="main" tabindex="-1"></main><footer>MindCrime © 2026 · Интерактивная история · Все события и персонажи вымышлены.</footer></div></div>
+<div id="toast" role="status" aria-live="polite"></div><dialog id="modal"><div id="modal-body"></div><button id="modal-close" class="button secondary">Закрыть</button></dialog>
+<script src="case.js" defer></script><script src="app.js" defer></script></body></html>

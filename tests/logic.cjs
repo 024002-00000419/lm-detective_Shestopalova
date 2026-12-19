@@ -1,0 +1,20 @@
+const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict'),path=require('node:path');
+const root=path.join(__dirname,'..'),data=new Map(),elements=new Map(),listeners={};
+function element(selector){if(!elements.has(selector))elements.set(selector,{innerHTML:"",textContent:"",style:{},classList:{add(){},remove(){},toggle(){}},focus(){},scrollIntoView(){},showModal(){this.open=true},close(){this.open=false}});return elements.get(selector)}
+const context=vm.createContext({console,localStorage:{getItem:k=>data.get(k)||null,setItem:(k,v)=>data.set(k,v)},document:{querySelector:element,querySelectorAll:()=>[],addEventListener:(event,fn)=>listeners[event]=fn},window:{addEventListener(){},scrollTo(){}},location:{hash:"#overview"},setTimeout:()=>0,clearTimeout(){},confirm:()=>true});
+vm.runInContext(fs.readFileSync(path.join(root,'case.js'),'utf8')+'\n'+fs.readFileSync(path.join(root,'app.js'),'utf8'),context);
+const script=code=>vm.runInContext(code,context);
+const check=(label,fn)=>{fn();console.log('PASS '+label)};
+check('Unique content identifiers and valid solution',()=>{assert.equal(script('new Set(CASE.evidence.map(e=>e.id)).size'),8);assert.equal(script('CASE.suspects.length'),4);assert.equal(script('CASE.suspects.reduce((n,s)=>n+s.questions.length,0)'),12);assert.ok(script('CASE.solution.evidence.every(id=>CASE.evidence.some(e=>e.id===id))'))});
+check('Overview renders actual case',()=>assert.match(element('main').innerHTML,/Исчезновение Лунного компаса/));
+check('All six route templates render',()=>{for(const r of ['overview','evidence','suspects','timeline','notes','verdict']){script('location.hash="#'+r+'";render()');assert.ok(element('main').innerHTML.length>100)}});
+check('Evidence is deduplicated and progress updates',()=>{script('openEvidence("e3");openEvidence("e3");');assert.equal(script('state.evidence.length'),1);assert.equal(element('#evidence-count').textContent,'1/8')});
+check('Incomplete submission is rejected',()=>{script('submitVerdict()');assert.match(element('#result').innerHTML,/Не все материалы/);assert.equal(script('state.solved'),false)});
+check('All evidence, incomplete form rejection',()=>{script('CASE.evidence.forEach(e=>openEvidence(e.id));submitVerdict();');assert.equal(script('state.evidence.length'),8);assert.match(element('#result').innerHTML,/Версия не завершена/)});
+check('Wrong suspect rejected',()=>{script('state.suspect="vera";state.motive="catalog";state.selected=["e3","e5","e7"];submitVerdict()');assert.match(element('#result').innerHTML,/Версия не доказана/);assert.equal(script('state.solved'),false)});
+check('Wrong evidence rejected',()=>{script('state.suspect="artem";state.selected=["e3","e4","e7"];submitVerdict()');assert.equal(script('state.solved'),false)});
+check('Question recording and deduplication',()=>{for(const person of ['vera','artem','nina','pavel'])for(let i=0;i<3;i++){const btn={dataset:{question:person+':'+i}};listeners.click({target:{closest:()=>btn}});listeners.click({target:{closest:()=>btn}})}assert.equal(script('state.asked.length'),12)});
+check('Correct solution closes the case and reaches 100%',()=>{script('state.selected=["e3","e5","e7"];submitVerdict()');assert.equal(script('state.solved'),true);assert.equal(element('#progress-value').textContent,'100%');assert.match(element('main').innerHTML,/Дело раскрыто/)});
+check('Notes and solved state survive storage',()=>{script('state.notes="Тестовая запись";save()');assert.equal(script('load().notes'),'Тестовая запись');assert.equal(script('load().solved'),true)});
+check('Reset clears progress',()=>{script('reset()');assert.equal(script('state.evidence.length'),0);assert.equal(script('state.asked.length'),0);assert.equal(script('state.solved'),false);assert.equal(script('state.notes'),'')});
+console.log('12/12 assertions groups passed (simulated DOM, not browser).');

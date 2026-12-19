@@ -1,0 +1,13 @@
+PASS Unique content identifiers and valid solution
+PASS Overview renders actual case
+PASS All six route templates render
+PASS Evidence is deduplicated and progress updates
+PASS Incomplete submission is rejected
+PASS All evidence, incomplete form rejection
+PASS Wrong suspect rejected
+PASS Wrong evidence rejected
+PASS Question recording and deduplication
+PASS Correct solution closes the case and reaches 100%
+PASS Notes and solved state survive storage
+PASS Reset clears progress
+12/12 assertions groups passed (simulated DOM, not browser).
