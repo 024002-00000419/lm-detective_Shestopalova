@@ -1,13 +1,25 @@
-PASS Unique content identifiers and valid solution
-PASS Overview renders actual case
-PASS All six route templates render
-PASS Evidence is deduplicated and progress updates
-PASS Incomplete submission is rejected
-PASS All evidence, incomplete form rejection
+PASS Data: 5 rooms, 12 clues, 16 questions, 3 puzzles
+PASS Unique clue, room, puzzle identifiers
+PASS Every room object links to valid evidence or puzzle
+PASS Every gating dependency and solution exists
+PASS Intro and map render
+PASS Lock blocks workshop early
+PASS Visit room and deduplicate
+PASS Clue collection deduplicates
+PASS Locked confrontation not counted
+PASS Question recording deduplicates
+PASS Incorrect puzzle sequence rejected
+PASS Correct sequence awards evidence e3
+PASS Workshop unlocked by e3 and e5
+PASS Identifier puzzle requires archive clue
+PASS Wrong item rejected, correct item awards e7
+PASS Chronology puzzle requires found compass and solves
+PASS All six main views and room render
+PASS Incomplete accusation rejected
+PASS All evidence, incomplete fields rejected
 PASS Wrong suspect rejected
 PASS Wrong evidence rejected
-PASS Question recording and deduplication
-PASS Correct solution closes the case and reaches 100%
-PASS Notes and solved state survive storage
-PASS Reset clears progress
-12/12 assertions groups passed (simulated DOM, not browser).
+PASS All questions and right accusation reach 100%
+PASS Saved notes and progress reload
+PASS Invalid stored data normalized
+24/24 groups passed. Simulated DOM; real browser check is separate.
