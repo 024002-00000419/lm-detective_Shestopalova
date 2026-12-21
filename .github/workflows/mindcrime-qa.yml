@@ -1,0 +1,40 @@
+name: MindCrime browser QA and screenshots
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'index.html'
+      - 'case.js'
+      - 'app.js'
+      - 'style.css'
+      - 'assets/**'
+      - 'tests/**'
+      - '.github/workflows/mindcrime-qa.yml'
+permissions:
+  contents: read
+jobs:
+  browser-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Logic checks
+        run: node tests/logic.cjs
+      - name: Install Chromium and Playwright
+        run: |
+          python -m pip install playwright
+          python -m playwright install --with-deps chromium
+      - name: Playthrough and screenshots
+        run: |
+          mkdir -p docs/screenshots
+          python tests/smoke.py
+      - name: Upload screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: mindcrime-browser-screenshots
+          path: docs/screenshots/
+          if-no-files-found: warn
+          retention-days: 7
