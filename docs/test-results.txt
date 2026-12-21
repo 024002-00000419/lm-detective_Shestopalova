@@ -23,3 +23,6 @@ PASS All questions and right accusation reach 100%
 PASS Saved notes and progress reload
 PASS Invalid stored data normalized
 24/24 groups passed. Simulated DOM; real browser check is separate.
+
+Browser QA: PASS (GitHub Actions run 50792544255, Chromium/Playwright). Full walkthrough, wrong/correct accusations, 100% completion, save reload, mobile overflow checks, no JavaScript errors. 16 actual screenshots collected as workflow artifact.
+https://github.com/024002-00000419/lm-detective_Shestopalova/actions/runs/50792544255
